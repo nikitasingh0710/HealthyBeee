@@ -1,3 +1,4 @@
+
 {% load static %}
 {% csrf_token %}
 
@@ -6,7 +7,6 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>HealthyBee - A Bee That Cares</title>
@@ -35,17 +35,13 @@
     </nav>
 
 
-    <!-- Main Content -->
-
     <main>
 
         <!-- Hero Section -->
 
         <section class="hero">
 
-            <div class="bee">
-                🐝
-            </div>
+            <div class="bee">🐝</div>
 
             <h1>Hi, I'm HealthyBee!</h1>
 
@@ -56,7 +52,7 @@
         </section>
 
 
-        <!-- Mood Section -->
+        <!-- Mood Tracker -->
 
         <section class="mood-section">
 
@@ -65,32 +61,26 @@
             <div class="mood-options">
 
                 <button class="mood-button" data-mood="Happy">
-                    😊
-                    <span>Happy</span>
+                    😊 <span>Happy</span>
                 </button>
 
                 <button class="mood-button" data-mood="Good">
-                    🙂
-                    <span>Good</span>
+                    🙂 <span>Good</span>
                 </button>
 
                 <button class="mood-button" data-mood="Okay">
-                    😐
-                    <span>Okay</span>
+                    😐 <span>Okay</span>
                 </button>
 
                 <button class="mood-button" data-mood="Sad">
-                    😟
-                    <span>Sad</span>
+                    😟 <span>Sad</span>
                 </button>
 
                 <button class="mood-button" data-mood="Very Sad">
-                    😢
-                    <span>Very Sad</span>
+                    😢 <span>Very Sad</span>
                 </button>
 
             </div>
-
 
             <button id="saveMoodButton">
                 Save Mood
@@ -108,7 +98,6 @@
                 {% if moods %}
 
                     <ul>
-
                         {% for mood in moods %}
 
                             <li>
@@ -120,7 +109,6 @@
                             </li>
 
                         {% endfor %}
-
                     </ul>
 
                 {% else %}
@@ -134,13 +122,11 @@
         </section>
 
 
-        <!-- Chat Section -->
+        <!-- Chatbot -->
 
         <section class="chat-card">
 
-            <div class="card-icon">
-                💬
-            </div>
+            <div class="card-icon">💬</div>
 
             <h2>Talk to HealthyBee</h2>
 
@@ -148,7 +134,6 @@
                 You can share what's on your mind.
                 HealthyBee is here to listen.
             </p>
-
 
             <div class="chat-box">
 
@@ -159,7 +144,6 @@
                     </div>
 
                 </div>
-
 
                 <div class="chat-input-area">
 
@@ -180,7 +164,7 @@
         </section>
 
 
-        <!-- Feature Section -->
+        <!-- Main Features -->
 
         <section class="features">
 
@@ -189,54 +173,27 @@
             <div class="feature-container">
 
                 <div class="feature-card">
-
                     <div>🎮</div>
-
                     <h3>Stress Busters</h3>
-
-                    <p>
-                        Play simple games and take a break.
-                    </p>
-
+                    <p>Play simple games and take a break.</p>
                 </div>
 
-
                 <div class="feature-card">
-
                     <div>🎵</div>
-
                     <h3>Relax</h3>
-
-                    <p>
-                        Explore relaxing activities and videos.
-                    </p>
-
+                    <p>Explore relaxing activities and videos.</p>
                 </div>
 
-
                 <div class="feature-card">
-
                     <div>📊</div>
-
                     <h3>Mood Tracker</h3>
-
-                    <p>
-                        Keep track of how you feel over time.
-                    </p>
-
+                    <p>Keep track of how you feel over time.</p>
                 </div>
 
-
                 <div class="feature-card">
-
                     <div>🗺️</div>
-
                     <h3>Find Help</h3>
-
-                    <p>
-                        Find professional mental-health support.
-                    </p>
-
+                    <p>Find professional mental-health support.</p>
                 </div>
 
             </div>
@@ -254,17 +211,13 @@
                 Sometimes a small break can help you relax and refresh.
             </p>
 
-
             <div class="relaxation-container">
-
 
                 <!-- Stress Busters -->
 
                 <div class="relaxation-card">
 
-                    <div class="relaxation-icon">
-                        🎮
-                    </div>
+                    <div class="relaxation-icon">🎮</div>
 
                     <h3>Stress Busters</h3>
 
@@ -283,9 +236,7 @@
 
                 <div class="relaxation-card">
 
-                    <div class="relaxation-icon">
-                        🎵
-                    </div>
+                    <div class="relaxation-icon">🎵</div>
 
                     <h3>Relaxing Activities</h3>
 
@@ -304,9 +255,7 @@
 
                 <div class="relaxation-card">
 
-                    <div class="relaxation-icon">
-                        💡
-                    </div>
+                    <div class="relaxation-icon">💡</div>
 
                     <h3>Positive Thoughts</h3>
 
@@ -314,9 +263,11 @@
                         Get a small encouraging message from HealthyBee.
                     </p>
 
-                    <button>
-                        Coming Soon
+                    <button id="positiveThoughtButton">
+                        Give Me a Thought
                     </button>
+
+                    <p id="positiveThoughtMessage"></p>
 
                 </div>
 
