@@ -1,3 +1,4 @@
+
 let selectedMood = null;
 
 /* Elements */
@@ -12,10 +13,14 @@ const chatMessages = document.getElementById("chatMessages");
 const positiveThoughtButton = document.getElementById("positiveThoughtButton");
 const positiveThoughtMessage = document.getElementById("positiveThoughtMessage");
 
+const waterReminderButton = document.getElementById("waterReminderButton");
+const waterReminderMessage = document.getElementById("waterReminderMessage");
+
 
 /* Select Mood */
 moodButtons.forEach(function(button) {
     button.addEventListener("click", function() {
+
         moodButtons.forEach(function(otherButton) {
             otherButton.classList.remove("selected");
         });
@@ -50,7 +55,8 @@ function getCookie(name) {
 
 
 /* Save Mood */
-if (saveMoodButton) {
+if (saveMoodButton && moodMessage) {
+
     saveMoodButton.addEventListener("click", function() {
 
         if (selectedMood === null) {
@@ -72,6 +78,7 @@ if (saveMoodButton) {
         })
 
         .then(function(data) {
+
             if (data.success) {
                 moodMessage.textContent =
                     "Thank you for sharing. Your mood has been saved 🐝";
@@ -79,13 +86,16 @@ if (saveMoodButton) {
                 moodMessage.textContent =
                     "Something went wrong. Please try again.";
             }
+
         })
 
         .catch(function(error) {
             console.error("Error:", error);
+
             moodMessage.textContent =
                 "Could not save your mood. Please try again.";
         });
+
     });
 }
 
@@ -109,26 +119,32 @@ function sendChatMessage() {
     const lowerMessage = message.toLowerCase();
 
     if (lowerMessage.includes("hello") || lowerMessage.includes("hi")) {
+
         beeReply.textContent =
             "🐝 Hello! I'm happy to chat with you.";
 
     } else if (lowerMessage.includes("happy")) {
+
         beeReply.textContent =
             "🐝 That's lovely to hear! Keep enjoying your day.";
 
     } else if (lowerMessage.includes("sad") || lowerMessage.includes("upset")) {
+
         beeReply.textContent =
             "🐝 I'm sorry you're having a difficult moment. You can talk about what's bothering you.";
 
     } else if (lowerMessage.includes("stress")) {
+
         beeReply.textContent =
             "🐝 Take a small pause and breathe slowly. I'm here to listen.";
 
     } else if (lowerMessage.includes("thank")) {
+
         beeReply.textContent =
             "🐝 You're welcome! I'm happy to listen.";
 
     } else {
+
         beeReply.textContent =
             "🐝 Thanks for sharing that with me. Tell me more if you'd like.";
     }
@@ -148,15 +164,18 @@ if (sendChatButton && chatInput && chatMessages) {
     sendChatButton.addEventListener("click", sendChatMessage);
 
     chatInput.addEventListener("keydown", function(event) {
+
         if (event.key === "Enter") {
             sendChatMessage();
         }
+
     });
 }
 
 
 /* Positive Thoughts */
 const positiveThoughts = [
+
     "You don't have to do everything at once. One small step is enough. 🌻",
 
     "Your feelings matter. Remember to be kind to yourself. 💛",
@@ -172,6 +191,7 @@ const positiveThoughts = [
     "Believe in yourself. Every small effort counts! ⭐",
 
     "It's okay to ask someone you trust for support. 💛"
+
 ];
 
 
@@ -185,6 +205,47 @@ if (positiveThoughtButton && positiveThoughtMessage) {
 
         positiveThoughtMessage.textContent =
             positiveThoughts[randomIndex];
+
+    });
+
+}
+
+
+/* Daily Water Reminder */
+
+let waterReminderInterval = null;
+
+if (waterReminderButton && waterReminderMessage) {
+
+    waterReminderButton.addEventListener("click", function() {
+
+        if (waterReminderInterval === null) {
+
+            waterReminderMessage.textContent =
+                "🐝 Water reminder is ON! I'll remind you every 60 minutes. 💧";
+
+            waterReminderButton.textContent = "Stop Reminder";
+
+            waterReminderInterval = setInterval(function() {
+
+                waterReminderMessage.textContent =
+                    "🐝 Time for a little water break! Take a sip if you feel like it. 💧";
+
+            }, 60 * 60 * 1000);
+
+        } else {
+
+            clearInterval(waterReminderInterval);
+
+            waterReminderInterval = null;
+
+            waterReminderMessage.textContent =
+                "Your reminder is currently turned off.";
+
+            waterReminderButton.textContent =
+                "Start Water Reminder";
+
+        }
 
     });
 

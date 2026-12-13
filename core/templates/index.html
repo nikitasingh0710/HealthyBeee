@@ -17,12 +17,8 @@
 <body>
 
     <!-- Navigation Bar -->
-
     <nav class="navbar">
-
-        <div class="logo">
-            🐝 HealthyBee
-        </div>
+        <div class="logo">🐝 HealthyBee</div>
 
         <div class="nav-links">
             <a href="#">Home</a>
@@ -31,103 +27,58 @@
             <a href="#">Help</a>
             <a href="#">Login</a>
         </div>
-
     </nav>
-
 
     <main>
 
         <!-- Hero Section -->
-
         <section class="hero">
-
             <div class="bee">🐝</div>
-
             <h1>Hi, I'm HealthyBee!</h1>
-
-            <p class="tagline">
-                A little bee that cares about you.
-            </p>
-
+            <p class="tagline">A little bee that cares about you.</p>
         </section>
 
-
         <!-- Mood Tracker -->
-
         <section class="mood-section">
 
             <h2>How are you feeling today?</h2>
 
             <div class="mood-options">
-
-                <button class="mood-button" data-mood="Happy">
-                    😊 <span>Happy</span>
-                </button>
-
-                <button class="mood-button" data-mood="Good">
-                    🙂 <span>Good</span>
-                </button>
-
-                <button class="mood-button" data-mood="Okay">
-                    😐 <span>Okay</span>
-                </button>
-
-                <button class="mood-button" data-mood="Sad">
-                    😟 <span>Sad</span>
-                </button>
-
-                <button class="mood-button" data-mood="Very Sad">
-                    😢 <span>Very Sad</span>
-                </button>
-
+                <button class="mood-button" data-mood="Happy">😊 <span>Happy</span></button>
+                <button class="mood-button" data-mood="Good">🙂 <span>Good</span></button>
+                <button class="mood-button" data-mood="Okay">😐 <span>Okay</span></button>
+                <button class="mood-button" data-mood="Sad">😟 <span>Sad</span></button>
+                <button class="mood-button" data-mood="Very Sad">😢 <span>Very Sad</span></button>
             </div>
 
-            <button id="saveMoodButton">
-                Save Mood
-            </button>
+            <button id="saveMoodButton">Save Mood</button>
 
             <p id="moodMessage"></p>
 
-
             <!-- Mood History -->
-
             <div class="mood-history">
-
                 <h3>My Mood History</h3>
 
                 {% if moods %}
-
                     <ul>
                         {% for mood in moods %}
-
                             <li>
                                 <span>{{ mood.mood }}</span>
-
-                                <small>
-                                    {{ mood.created_at|date:"d M Y, h:i A" }}
-                                </small>
+                                <small>{{ mood.created_at|date:"d M Y, h:i A" }}</small>
                             </li>
-
                         {% endfor %}
                     </ul>
-
                 {% else %}
-
                     <p>No moods recorded yet.</p>
-
                 {% endif %}
-
             </div>
 
         </section>
 
-
         <!-- Chatbot -->
-
         <section class="chat-card">
 
             <div class="card-icon">💬</div>
-
             <h2>Talk to HealthyBee</h2>
 
             <p>
@@ -138,34 +89,25 @@
             <div class="chat-box">
 
                 <div id="chatMessages" class="chat-messages">
-
                     <div class="bee-message">
                         🐝 Hi! I'm HealthyBee. How are you feeling today?
                     </div>
-
                 </div>
 
                 <div class="chat-input-area">
-
                     <input
                         type="text"
                         id="chatInput"
                         placeholder="Type your message..."
                     >
 
-                    <button id="sendChatButton">
-                        Send
-                    </button>
-
+                    <button id="sendChatButton">Send</button>
                 </div>
 
             </div>
-
         </section>
 
-
         <!-- Main Features -->
-
         <section class="features">
 
             <h2>Take Care of Yourself</h2>
@@ -197,12 +139,9 @@
                 </div>
 
             </div>
-
         </section>
 
-
         <!-- Relaxation Section -->
-
         <section class="relaxation-section">
 
             <h2>Take a Little Break 🐝</h2>
@@ -214,77 +153,65 @@
             <div class="relaxation-container">
 
                 <!-- Stress Busters -->
-
                 <div class="relaxation-card">
-
                     <div class="relaxation-icon">🎮</div>
-
                     <h3>Stress Busters</h3>
-
-                    <p>
-                        Play simple games and give your mind a little break.
-                    </p>
-
-                    <button>
-                        Coming Soon
-                    </button>
-
+                    <p>Play simple games and give your mind a little break.</p>
+                    <button type="button">Coming Soon</button>
                 </div>
-
 
                 <!-- Relaxing Activities -->
-
                 <div class="relaxation-card">
-
                     <div class="relaxation-icon">🎵</div>
-
                     <h3>Relaxing Activities</h3>
-
-                    <p>
-                        Explore calming activities and relaxing content.
-                    </p>
-
-                    <button>
-                        Coming Soon
-                    </button>
-
+                    <p>Explore calming activities and relaxing content.</p>
+                    <button type="button">Coming Soon</button>
                 </div>
 
-
                 <!-- Positive Thoughts -->
-
                 <div class="relaxation-card">
-
                     <div class="relaxation-icon">💡</div>
-
                     <h3>Positive Thoughts</h3>
+                    <p>Get a small encouraging message from HealthyBee.</p>
 
-                    <p>
-                        Get a small encouraging message from HealthyBee.
-                    </p>
-
-                    <button id="positiveThoughtButton">
+                    <button type="button" id="positiveThoughtButton">
                         Give Me a Thought
                     </button>
 
                     <p id="positiveThoughtMessage"></p>
-
                 </div>
 
             </div>
+        </section>
+
+        <!-- Daily Water Reminder -->
+        <section class="water-reminder">
+
+            <div class="water-icon">💧</div>
+
+            <h2>Time for a Water Break!</h2>
+
+            <p>
+                Staying hydrated is part of taking care of yourself.
+                Remember to take a sip when you need one.
+            </p>
+
+            <button type="button" id="waterReminderButton">
+                Start Water Reminder
+            </button>
+
+            <p id="waterReminderMessage">
+                Your reminder is currently turned off.
+            </p>
 
         </section>
 
     </main>
 
-
     <!-- Footer -->
-
     <footer>
 
-        <p>
-            🐝 HealthyBee — A Bee That Cares
-        </p>
+        <p>🐝 HealthyBee — A Bee That Cares</p>
 
         <p>
             HealthyBee provides supportive information and is not a replacement
@@ -293,9 +220,7 @@
 
     </footer>
 
-
     <script src="{% static 'core/js/script.js' %}"></script>
 
 </body>
-
 </html>

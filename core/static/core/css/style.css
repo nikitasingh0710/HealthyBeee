@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -10,16 +11,13 @@ body {
     color: #333;
 }
 
-
 /* Navigation */
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     padding: 18px 8%;
-
     background-color: #ffd54f;
 }
 
@@ -38,7 +36,6 @@ body {
     color: #333;
     font-weight: bold;
 }
-
 
 /* Hero */
 
@@ -62,7 +59,6 @@ body {
     color: #666;
 }
 
-
 /* Mood */
 
 .mood-section {
@@ -84,15 +80,10 @@ body {
 .mood-button {
     border: 2px solid transparent;
     background-color: white;
-
     border-radius: 15px;
-
     padding: 15px 20px;
-
     cursor: pointer;
-
     font-size: 35px;
-
     transition: 0.2s;
 }
 
@@ -113,19 +104,12 @@ body {
 #saveMoodButton,
 #chatButton {
     margin-top: 25px;
-
     padding: 12px 25px;
-
     border: none;
-
     border-radius: 25px;
-
     background-color: #f4b400;
-
     color: white;
-
     font-size: 16px;
-
     cursor: pointer;
 }
 
@@ -134,120 +118,6 @@ body {
     font-weight: bold;
 }
 
-
-/* Chat Card */
-
-.chat-card {
-    max-width: 700px;
-
-    margin: 30px auto;
-
-    padding: 40px;
-
-    text-align: center;
-
-    background-color: white;
-
-    border-radius: 20px;
-
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-}
-
-.card-icon {
-    font-size: 50px;
-}
-
-.chat-card h2 {
-    margin: 15px 0;
-}
-
-.chat-card p {
-    color: #666;
-    line-height: 1.6;
-}
-
-
-/* Features */
-
-.features {
-    padding: 60px 8%;
-
-    text-align: center;
-}
-
-.features h2 {
-    margin-bottom: 30px;
-}
-
-.feature-container {
-    display: grid;
-
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 20px;
-}
-
-.feature-card {
-    background-color: white;
-
-    padding: 30px 20px;
-
-    border-radius: 18px;
-
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
-}
-
-.feature-card div {
-    font-size: 40px;
-}
-
-.feature-card h3 {
-    margin: 15px 0 10px;
-}
-
-.feature-card p {
-    color: #666;
-    line-height: 1.5;
-}
-
-
-/* Footer */
-
-footer {
-    margin-top: 50px;
-
-    padding: 30px;
-
-    text-align: center;
-
-    background-color: #333;
-
-    color: white;
-}
-
-footer p {
-    margin: 8px;
-}
-
-
-/* Mobile */
-
-@media (max-width: 800px) {
-
-    .navbar {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .feature-container {
-        grid-template-columns: 1fr;
-    }
-
-    .hero h1 {
-        font-size: 32px;
-    }
-
-}
 /* Mood History */
 
 .mood-history {
@@ -280,6 +150,32 @@ footer p {
 .mood-history small {
     color: #777;
 }
+
+/* Chat Card */
+
+.chat-card {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 40px;
+    text-align: center;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-icon {
+    font-size: 50px;
+}
+
+.chat-card h2 {
+    margin: 15px 0;
+}
+
+.chat-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
 /* Chat Box */
 
 .chat-box {
@@ -305,6 +201,15 @@ footer p {
     text-align: left;
 }
 
+.user-message {
+    display: block;
+    padding: 12px 15px;
+    background: #fff0bd;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    text-align: right;
+}
+
 .chat-input-area {
     display: flex;
     gap: 10px;
@@ -312,6 +217,7 @@ footer p {
 
 #chatInput {
     flex: 1;
+    min-width: 0;
     padding: 12px;
     border: 1px solid #ddd;
     border-radius: 10px;
@@ -331,6 +237,44 @@ footer p {
 #sendChatButton:hover {
     background: #e0a300;
 }
+
+/* Features */
+
+.features {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.features h2 {
+    margin-bottom: 30px;
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background-color: white;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.feature-card div {
+    font-size: 40px;
+}
+
+.feature-card h3 {
+    margin: 15px 0 10px;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.5;
+}
+
 /* Relaxation Section */
 
 .relaxation-section {
@@ -385,4 +329,105 @@ footer p {
     color: white;
     cursor: pointer;
     font-size: 14px;
+}
+
+.relaxation-card button:hover {
+    background: #e0a300;
+}
+
+/* Daily Water Reminder */
+
+.water-reminder {
+    margin: 40px 8%;
+    padding: 35px 20px;
+    text-align: center;
+    background: #eefaff;
+    border-radius: 20px;
+}
+
+.water-icon {
+    font-size: 50px;
+    margin-bottom: 12px;
+}
+
+.water-reminder h2 {
+    margin-bottom: 15px;
+}
+
+.water-reminder > p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+    color: #555;
+}
+
+#waterReminderButton {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #38a9d6;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#waterReminderButton:hover {
+    background: #238bb8;
+}
+
+#waterReminderMessage {
+    margin-top: 18px;
+    color: #287b9b;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    margin-top: 50px;
+    padding: 30px;
+    text-align: center;
+    background-color: #333;
+    color: white;
+}
+
+footer p {
+    margin: 8px;
+    line-height: 1.5;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .chat-card {
+        margin: 30px 15px;
+        padding: 25px 15px;
+    }
+
+    .water-reminder {
+        margin: 30px 15px;
+    }
+
+    .mood-history li {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
 }
